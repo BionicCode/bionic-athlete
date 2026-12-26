@@ -9,7 +9,7 @@
         <ResourceDictionary Source="/BionicAthlete.Presentation;component/Resources/Colors.xaml" />
         </ResourceDictionary.MergedDictionaries>
 
-        <Style TargetType="{x:Type local:WatermarkTextBox}">
+    <Style TargetType="{x:Type local:WatermarkTextBox}">
         <Setter Property="BorderThickness"
                 Value="1" />
             <Setter Property="WatermarkForeground"
@@ -41,6 +41,7 @@
                             </Grid.ColumnDefinitions>
 
                             <ContentControl x:Name="PART_WatermarkHost"
+                                            Visibility="Collapsed"
                                             Panel.ZIndex="0"
                                             Foreground="{TemplateBinding WatermarkForeground}"
                                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -85,6 +86,24 @@
                                     Property="Visibility"
                                     Value="Collapsed" />
                         </Trigger>
+                        <Trigger Property="IsReadOnly"
+                                     Value="True">
+                            <Setter TargetName="PART_ClearButton"
+                                    Property="Visibility"
+                                    Value="Collapsed" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Text"
+                                           Value="" />
+                                <Condition Property="IsKeyboardFocusWithin"
+                                           Value="False" />
+                            </MultiTrigger.Conditions>
+
+                            <Setter TargetName="PART_WatermarkHost"
+                                    Property="Visibility"
+                                    Value="Visible" />
+                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

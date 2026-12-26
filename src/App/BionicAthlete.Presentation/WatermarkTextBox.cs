@@ -177,44 +177,6 @@ public class WatermarkTextBox : TextBox
         PART_ClearButton = GetTemplateChild("PART_ClearButton") as Button;
     }
 
-    protected override void OnGotFocus(RoutedEventArgs e)
-    {
-        base.OnGotFocus(e);
-        if (this.PART_WatermarkHost is null)
-        {
-            return;
-        }
-
-        this.PART_WatermarkHost.Visibility = Visibility.Collapsed;
-    }
-
-    protected override void OnLostFocus(RoutedEventArgs e)
-    {
-        base.OnLostFocus(e);
-        if (this.PART_WatermarkHost is null)
-        {
-            return;
-        }
-
-        if (string.IsNullOrEmpty(this.Text))
-        {
-            this.PART_WatermarkHost.Visibility = Visibility.Visible;
-        }
-    }
-
-    protected override void OnTextChanged(TextChangedEventArgs e)
-    {
-        base.OnTextChanged(e);
-        if (PART_ClearButton is null)
-        {
-            return;
-        }
-
-        PART_ClearButton.Visibility = string.IsNullOrEmpty(Text)
-            ? Visibility.Hidden
-            : Visibility.Visible;
-    }
-
     private static void OnWatermarkTemplateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as WatermarkTextBox).OnWatermarkTemplateChanged((DataTemplate)e.OldValue, (DataTemplate)e.NewValue);
     private static void OnWatermarkTemplateSelectorChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as WatermarkTextBox).OnWatermarkTemplateSelectorChanged((DataTemplateSelector)e.OldValue, (DataTemplateSelector)e.NewValue);
     private static void OnWatermarkStringFormatChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as WatermarkTextBox).OnWatermarkStringFormatChanged((string)e.OldValue, (string)e.NewValue);
