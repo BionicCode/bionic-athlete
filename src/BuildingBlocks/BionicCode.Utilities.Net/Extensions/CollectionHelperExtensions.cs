@@ -1266,4 +1266,34 @@ public static partial class HelperExtensionsCommon
 
         return set1.Contains(fullPath, equalityComparer);
     }
+
+    /// <summary>
+    /// Extension method for <see cref="IDictionary{TKey, TValue}"/> that gets the existing value associated with the specified key. 
+    /// If the key does not exist, creates a new value using the provided <paramref name="createValueFunc"/> and adds it to the dictionary.
+    /// </summary>
+    /// <typeparam name="TKey">The type of the keys in the dictionary.</typeparam>
+    /// <typeparam name="TValue">The type of the values in the dictionary.</typeparam>
+    /// <param name="dictionary">The dictionary to search.</param>
+    /// <param name="key">The key to locate.</param>
+    /// <param name="createValueFunc">The function to create a new value if the key is not found.</param>
+    /// <returns>The existing value associated with the specified <paramref name="key"/>, or a new value if the key is not found.</returns>
+    /// /// <remarks>
+    /// This method does not provide synchronization.
+    /// The caller is responsible for coordinating concurrent
+    /// access to the dictionary.
+    /// </remarks>
+    public static TValue GetOrAdd<TKey, TValue>(this IDictionary<TKey, TValue> dictionary, TKey key, Func<TValue> createValueFunc)
+    {
+        ArgumentNullException.ThrowIfNull(dictionary);
+        ArgumentNullException.ThrowIfNull(key);
+        ArgumentNullException.ThrowIfNull(createValueFunc);
+
+        if (!dictionary.TryGetValue(key, out TValue? value))
+        {
+            value = createValueFunc();
+            dictionary.Add(key, value);
+        }
+
+        return value;
+    }
 }
